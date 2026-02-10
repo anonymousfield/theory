@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      padding:60px 80px;
+      border-radius:24px;
+      text-align:center;
+      box-shadow:0 20px 60px rgba(0,0,0,0.15);
+      position:relative;
+      max-width:90%;
+    }
+
+    h1{
+      font-size:2.4rem;
+      margin-bottom:40px;
+      color:#333;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      position:relative;
+    }
+
+    button{
+      padding:14px 40px;
+      border-radius:12px;
+      border:none;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:all .25s ease;
+    }
+
+    .yes{
+      background:#ff4d6d;
+      color:white;
+      box-shadow:0 8px 20px rgba(255,77,109,0.4);
+    }
+
+    .yes:hover{
+      transform:translateY(-4px) scale(1.05);
+    }
+
+    .no{
+      background:white;
+      border:2px solid #ddd;
+    }
+
+    .success{
+      font-size:2.6rem;
+      color:#ff4d6d;
+      animation:pop .4s ease;
+    }
+
+    .hidden-message{
+      margin-top:20px;
+      font-size:1.2rem;
+      color:#555;
+      opacity:0;
+      transform:translateY(10px);
+      animation:fadeIn .8s forwards .5s;
+    }
+
+    @keyframes pop{
+      from{transform:scale(.7);opacity:0}
+      to{transform:scale(1);opacity:1}
+    }
+
+    @keyframes fadeIn{
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .heart{
+      position:absolute;
+      font-size:24px;
+      animation:float 4s linear infinite;
+    }
+
+    @keyframes float{
+      from{transform:translateY(0);opacity:1}
+      to{transform:translateY(-800px);opacity:0}
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <!-- 🔊 Replace 'your-music.mp3' with your own file -->
+  <source src="zeb123.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1 id="question">Will you be my valentine ? 🥹</h1>
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">YES</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">NO</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const card = document.getElementById('card');
+const music = document.getElementById('bgMusic');
+
+// autoplay workaround (browsers require interaction)
+document.body.addEventListener('click', ()=>{
+    music.play().catch(()=>{});
+},{once:true});
+
+function moveNo(){
+    const cardRect = card.getBoundingClientRect();
+
+    noBtn.style.position='absolute';
+
+    const maxX = cardRect.width - 120;
+    const maxY = cardRect.height - 60;
+
+    const randX = Math.random()*maxX;
+    const randY = Math.random()*maxY;
+
+    noBtn.style.left = randX+'px';
+    noBtn.style.top = randY+'px';
+}
+
+function sayYes(){
+    card.innerHTML = `
+        <div class="success">okay then, i will wait for our first date ❤️</div>
+        <div class="hidden-message">stop blushing, your cheeks are already getting red 🥹</div>
+    `;
+
+    startHearts();
+}
+
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML='❤️';
+        heart.style.left=Math.random()*window.innerWidth+'px';
+        heart.style.top='100vh';
+        heart.style.fontSize=(Math.random()*20+20)+'px';
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),4000);
+    },300);
+}
+</script>
+
+</body>
+</html>
